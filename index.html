@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Canal de Comunicación Digital para Pacientes · Laboratorio Rapela · Popcorn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   POPCORN · BRAND SYSTEM — Laboratorio Rapela
+   Violeta eléctrico + cian · tipografía geométrica redondeada
+   Misma línea gráfica que Swiss Medical · CETAC · Frambuesa · MECHE
+   ============================================================ */
+:root{
+  --violet-900:#250a4f;
+  --violet-800:#34107a;
+  --violet-700:#4a16a8;
+  --violet-600:#5a18cc;
+  --violet-500:#6e28e8;
+  --violet-glow:#7b34f0;
+  --cyan:#1fe8d8;
+  --cyan-bright:#5cf4e8;
+  --cyan-deep:#12b9ad;
+  --ink:#0e0524;
+  --white:#ffffff;
+  --w-80:rgba(255,255,255,.80);
+  --w-65:rgba(255,255,255,.65);
+  --w-45:rgba(255,255,255,.45);
+  --card:rgba(255,255,255,.045);
+  --card-2:rgba(13,4,40,.45);
+  --line:rgba(255,255,255,.14);
+  --line-soft:rgba(255,255,255,.08);
+  --cyan-line:rgba(31,232,216,.35);
+  --maxw:1180px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--violet-600);
+  color:var(--white);
+  font-family:'Inter',sans-serif;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  line-height:1.55;
+}
+body::before{
+  content:'';position:fixed;inset:0;z-index:-2;
+  background:
+    radial-gradient(1200px 700px at 78% -8%, rgba(123,52,240,.55), transparent 60%),
+    radial-gradient(1000px 800px at -10% 110%, rgba(31,232,216,.10), transparent 55%),
+    linear-gradient(160deg,#4d12b0 0%,#5a18cc 42%,#3d0f95 100%);
+}
+body::after{
+  content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");
+}
+h1,h2,h3,h4,.display{font-family:'Poppins',sans-serif;font-style:normal}
+em,i{font-style:normal} /* sin cursivas */
+
+/* ============ HEADER FIJO ============ */
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:90;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 38px;
+  transition:background .4s var(--ease),padding .4s var(--ease),box-shadow .4s var(--ease);
+}
+.topbar.scrolled{
+  background:rgba(40,12,100,.72);
+  backdrop-filter:blur(14px);
+  padding:11px 38px;
+  box-shadow:0 1px 0 rgba(255,255,255,.07);
+}
+.brand-tag{
+  font-family:'Poppins';font-weight:600;font-size:11px;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--w-65);
+  display:flex;align-items:center;gap:9px;
+}
+.brand-tag .dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.logo-img{display:block;height:30px;width:auto}
+
+/* ============ PROGRESO + NAV LATERAL ============ */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--cyan),var(--cyan-bright));z-index:100;box-shadow:0 0 14px var(--cyan)}
+.dots{position:fixed;right:26px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:12px}
+.dots a{position:relative;width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.28);transition:all .3s var(--ease)}
+.dots a:hover{background:var(--w-65);transform:scale(1.25)}
+.dots a.active{background:var(--cyan);box-shadow:0 0 12px var(--cyan);transform:scale(1.35)}
+.dots a span{
+  position:absolute;right:20px;top:50%;transform:translateY(-50%) translateX(6px);
+  white-space:nowrap;font-family:'Poppins';font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--white);background:rgba(20,6,55,.9);padding:5px 10px;border-radius:6px;
+  opacity:0;pointer-events:none;transition:all .25s var(--ease);border:1px solid var(--line-soft);
+}
+.dots a:hover span{opacity:1;transform:translateY(-50%) translateX(0)}
+
+/* ============ SECCIONES ============ */
+section{
+  position:relative;
+  min-height:100vh;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:118px 38px 92px;
+}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;position:relative;z-index:2}
+.sfoot{
+  position:absolute;left:38px;right:38px;bottom:28px;z-index:3;
+  display:flex;justify-content:space-between;align-items:center;
+  font-family:'Poppins';font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--w-45);
+}
+.sfoot .num{color:var(--cyan)}
+
+/* eyebrow / titulos */
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  font-family:'Poppins';font-weight:600;font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--cyan);margin-bottom:24px;
+}
+.eyebrow::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.h-xl{font-weight:700;font-size:clamp(2.6rem,6.6vw,5.4rem);line-height:1.02;letter-spacing:-.02em}
+.h-lg{font-weight:700;font-size:clamp(2rem,4.6vw,3.6rem);line-height:1.06;letter-spacing:-.015em}
+.h-md{font-weight:600;font-size:clamp(1.4rem,2.4vw,2rem);line-height:1.15}
+.cy{color:var(--cyan)}
+.lead{font-size:clamp(1.05rem,1.55vw,1.3rem);color:var(--w-80);max-width:760px;font-weight:400;line-height:1.65}
+.muted{color:var(--w-65)}
+
+/* ============ ANIMACIONES (scroll reveal) ============ */
+.r{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.r.in{opacity:1;transform:none}
+.r.d1{transition-delay:.09s}.r.d2{transition-delay:.18s}.r.d3{transition-delay:.27s}
+.r.d4{transition-delay:.36s}.r.d5{transition-delay:.45s}.r.d6{transition-delay:.54s}.r.d7{transition-delay:.63s}.r.d8{transition-delay:.72s}
+.scale-in{opacity:0;transform:scale(.94);transition:all .9s var(--ease)}
+.scale-in.in{opacity:1;transform:none}
+
+/* ============ HERO ============ */
+#hero{justify-content:center;overflow:hidden}
+.hero-orbits{position:absolute;right:-220px;top:50%;transform:translateY(-50%);width:820px;height:820px;z-index:0;opacity:.45;pointer-events:none}
+.hero-orbits div{position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.12);inset:0}
+.hero-orbits div:nth-child(2){inset:100px}
+.hero-orbits div:nth-child(3){inset:210px}
+.hero-orbits .core{inset:320px;border:none;background:radial-gradient(circle,rgba(31,232,216,.28),transparent 70%)}
+.hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:52px;align-items:center}
+.hero-eyebrow{margin-bottom:26px}
+.hero-title{font-weight:700;font-size:clamp(2.6rem,5.4vw,4.6rem);line-height:1.0;letter-spacing:-.03em;max-width:14ch}
+.hero-sub{margin-top:26px;font-size:clamp(1.02rem,1.5vw,1.28rem);color:var(--w-80);max-width:560px;line-height:1.62}
+.hero-tags{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
+.tag{font-family:'Poppins';font-weight:500;font-size:13px;letter-spacing:.02em;color:var(--w-80);border:1px solid var(--line);padding:9px 18px;border-radius:100px;background:rgba(255,255,255,.04)}
+.scrollcue{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:9px;color:var(--w-45);font-family:'Poppins';font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+.scrollcue .mouse{width:22px;height:34px;border:1.5px solid var(--w-45);border-radius:12px;position:relative}
+.scrollcue .mouse::after{content:'';position:absolute;left:50%;top:7px;width:3px;height:7px;border-radius:3px;background:var(--cyan);transform:translateX(-50%);animation:wheel 1.6s infinite}
+@keyframes wheel{0%{opacity:0;transform:translate(-50%,0)}40%{opacity:1}100%{opacity:0;transform:translate(-50%,12px)}}
+
+/* hero screen scene */
+.scene{position:relative;display:flex;justify-content:center;align-items:center;min-height:430px}
+.scene .ghost{position:absolute;width:74%;top:50%;left:54%;transform:translate(-50%,-46%) rotate(-2deg);opacity:.5;filter:blur(.4px)}
+.scene .front{position:relative;width:92%;z-index:2}
+.scene .stand{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:42%;height:90px;z-index:1}
+.scene .stand::before{content:'';position:absolute;left:50%;top:0;transform:translateX(-50%);width:14px;height:64px;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.04));border-radius:4px}
+.scene .stand::after{content:'';position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:130px;height:14px;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.02));border-radius:50%;filter:blur(2px)}
+
+/* ============ SCREEN / SIGNAGE MOCKUP ============ */
+.screen{background:linear-gradient(180deg,#1c0033,#11001f);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:9px;box-shadow:0 26px 60px rgba(0,0,0,.45);position:relative}
+.screen .panel{position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#0c0420}
+.screen .panel img{width:100%;height:100%;object-fit:cover;display:block}
+.screen .live{position:absolute;top:11px;right:11px;z-index:5;display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.45);padding:5px 11px;border-radius:999px;font-family:'Poppins';font-size:10px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;color:var(--white)}
+.screen .live::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+
+/* CSS frames del canal (sin foto) */
+.frame{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:7.5% 8%;overflow:hidden}
+.frame::after{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:42px 42px;pointer-events:none}
+.frame .fk{font-family:'Poppins';font-weight:700;font-size:clamp(9px,1.5vw,13px);letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);margin-bottom:.7em;display:inline-flex;align-items:center;gap:8px;position:relative;z-index:2}
+.frame .ft{font-family:'Poppins';font-weight:700;font-size:clamp(15px,2.9vw,27px);line-height:1.1;letter-spacing:-.01em;position:relative;z-index:2}
+.frame .fs{margin-top:.55em;font-size:clamp(10px,1.55vw,14px);color:var(--w-80);line-height:1.4;position:relative;z-index:2;max-width:88%}
+.frame .blob{position:absolute;border-radius:50%;filter:blur(2px);z-index:0}
+.frame.f-violet{background:radial-gradient(120% 130% at 88% 12%,rgba(123,52,240,.5),transparent 55%),linear-gradient(150deg,#3a0f8f,#250a4f)}
+.frame.f-deep{background:radial-gradient(120% 130% at 12% 90%,rgba(31,232,216,.16),transparent 55%),linear-gradient(150deg,#2c0b66,#180638)}
+.frame.f-cyan{background:radial-gradient(120% 130% at 85% 85%,rgba(31,232,216,.22),transparent 55%),linear-gradient(150deg,#34107a,#1c0742)}
+.fchips{display:flex;flex-wrap:wrap;gap:5px;margin-top:.7em;position:relative;z-index:2}
+.fchips span{font-family:'Poppins';font-weight:500;font-size:clamp(8px,1.25vw,11px);padding:4px 9px;border-radius:100px;background:rgba(255,255,255,.06);border:1px solid var(--line-soft);color:var(--w-80)}
+.frows{display:flex;flex-direction:column;gap:5px;margin-top:.6em;position:relative;z-index:2}
+.frow{display:flex;justify-content:space-between;gap:14px;font-family:'Poppins';font-size:clamp(9px,1.45vw,13px);padding-bottom:5px;border-bottom:1px solid var(--line-soft)}
+.frow b{font-weight:600}.frow span{color:var(--cyan);font-weight:600}
+.fbadge{position:absolute;top:9%;right:8%;z-index:3;font-family:'Poppins';font-weight:700;font-size:clamp(8px,1.2vw,10px);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);background:var(--cyan);padding:4px 10px;border-radius:100px}
+.fpins{display:flex;gap:6px;margin-top:.7em;position:relative;z-index:2}
+.fpins i{width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 4px rgba(31,232,216,.16);display:block}
+
+/* ============ CARDS ============ */
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line-soft);border-radius:20px;padding:28px;
+  transition:transform .4s var(--ease),border-color .4s var(--ease),background .4s var(--ease);
+  position:relative;overflow:hidden;
+}
+.card:hover{transform:translateY(-6px);border-color:var(--cyan-line);background:rgba(255,255,255,.07)}
+.card .ico{
+  width:48px;height:48px;border-radius:13px;display:flex;align-items:center;justify-content:center;
+  background:rgba(31,232,216,.12);border:1px solid var(--cyan-line);color:var(--cyan);margin-bottom:18px;
+}
+.card .ico svg{width:24px;height:24px}
+.card h3{font-size:1.18rem;font-weight:600;margin-bottom:8px}
+.card p{color:var(--w-65);font-size:.95rem;line-height:1.58}
+.card .num-tag{font-family:'Poppins';font-weight:700;font-size:13px;color:var(--cyan);letter-spacing:.1em;margin-bottom:13px;display:block}
+
+/* quote */
+.quote{border-left:2px solid var(--cyan);padding-left:22px;color:var(--white);font-family:'Poppins';font-weight:500;font-size:clamp(1.1rem,1.7vw,1.5rem);line-height:1.4}
+
+/* stat row */
+.stats{display:flex;flex-wrap:wrap;gap:14px 56px;border-top:1px solid var(--line-soft);padding-top:32px;margin-top:44px}
+.stat .v{font-family:'Poppins';font-weight:700;font-size:clamp(2rem,4vw,3rem);color:var(--cyan);line-height:1}
+.stat .l{font-family:'Poppins';font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--w-65);margin-top:8px;max-width:22ch}
+
+/* attention bar */
+.attn{display:flex;height:62px;border-radius:12px;overflow:hidden;margin-top:18px;border:1px solid var(--line-soft);max-width:720px}
+.attn .seg{display:flex;align-items:center;justify-content:center;font-family:'Poppins';font-size:11px;font-weight:600;letter-spacing:.05em;text-align:center;padding:0 10px}
+.attn .s1{flex:2.4;background:rgba(31,232,216,.20);color:var(--cyan)}
+.attn .s2{flex:4;background:rgba(255,255,255,.04);color:var(--w-45)}
+
+/* split con imagen/mockup */
+.split{display:grid;grid-template-columns:1.02fr .98fr;gap:48px;align-items:center}
+.split.rev>.col-img{order:-1}
+
+/* fotos reales (tratamiento on-brand) */
+.photo{position:relative;overflow:hidden;border-radius:22px;border:1px solid var(--line-soft)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.9) contrast(1.04)}
+.photo::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(150deg,rgba(74,18,168,.34),rgba(18,5,40,.16) 55%,rgba(31,232,216,.10))}
+.photo.tall{aspect-ratio:3/4}
+.photo .pcap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:22px;font-family:'Poppins';font-weight:500;font-size:.92rem;background:linear-gradient(0deg,rgba(13,4,40,.82),transparent)}
+
+/* ============ MURO DE LOGOS ============ */
+.logowall{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:38px}
+.logobox{background:rgba(255,255,255,.94);border-radius:16px;height:104px;display:flex;align-items:center;justify-content:center;padding:22px;transition:transform .4s var(--ease)}
+.logobox:hover{transform:translateY(-5px)}
+.logobox img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+
+/* ============ PROCESO / FLUJO ============ */
+.pipe{display:flex;flex-wrap:wrap;align-items:stretch;gap:12px;margin-top:10px}
+.pipe .node{
+  flex:1;min-width:150px;background:var(--card);border:1px solid var(--line-soft);border-radius:16px;padding:22px 18px;text-align:center;
+  position:relative;transition:all .4s var(--ease)
+}
+.pipe .node:hover{border-color:var(--cyan-line);transform:translateY(-5px)}
+.pipe .node .k{font-family:'Poppins';font-weight:700;font-size:12px;color:var(--cyan);letter-spacing:.1em;display:block;margin-bottom:9px}
+.pipe .node .t{font-family:'Poppins';font-weight:600;font-size:1.02rem}
+.pipe .node p{font-size:.8rem;color:var(--w-45);margin-top:6px;line-height:1.4}
+.pipe .arrow{display:flex;align-items:center;color:var(--cyan);opacity:.6}
+
+/* ============ GALERÍA ESTRUCTURAS ============ */
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.gitem{display:flex;flex-direction:column}
+.gitem .meta{padding:16px 4px 0}
+.gitem .gtag{display:inline-block;font-family:'Poppins';font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--cyan);background:rgba(31,232,216,.10);border:1px solid var(--cyan-line);padding:4px 11px;border-radius:999px;margin-bottom:11px}
+.gitem h3{font-size:1.28rem;font-weight:600;margin-bottom:7px}
+.gitem p{font-size:.96rem;color:var(--w-65);line-height:1.55}
+
+/* ============ TIMELINE METODOLOGÍA ============ */
+.timeline{position:relative;margin-top:30px;padding-top:8px}
+.timeline .axis{position:absolute;top:30px;left:3%;right:3%;height:2px;background:linear-gradient(90deg,var(--cyan-line),var(--line-soft))}
+.timeline .steps{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.tstep{position:relative;padding-top:48px}
+.tstep::before{content:'';position:absolute;top:22px;left:0;width:16px;height:16px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 6px rgba(31,232,216,.14)}
+.tstep .when{font-family:'Poppins';font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);font-weight:700;margin-bottom:7px}
+.tstep h4{font-size:1.02rem;font-weight:600;margin-bottom:6px;line-height:1.15}
+.tstep p{font-size:.82rem;color:var(--w-45);line-height:1.45}
+
+/* ============ ALCANCE ============ */
+.scope{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.sitem{background:var(--card);border:1px solid var(--line-soft);border-radius:16px;padding:24px 22px;transition:all .4s var(--ease)}
+.sitem:hover{border-color:var(--cyan-line);transform:translateY(-4px)}
+.sitem .si{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:rgba(31,232,216,.12);border:1px solid var(--cyan-line);color:var(--cyan);margin-bottom:15px}
+.sitem .si svg{width:22px;height:22px}
+.sitem h4{font-size:1.04rem;font-weight:600;margin-bottom:6px}
+.sitem p{font-size:.86rem;color:var(--w-65);line-height:1.5}
+.spec-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.spec{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.04);border:1px solid var(--line-soft);border-radius:100px;padding:11px 20px;font-family:'Poppins';font-weight:500;font-size:.92rem;color:var(--w-80)}
+.spec svg{width:18px;height:18px;color:var(--cyan);flex:none}
+
+/* ============ INVERSIÓN ============ */
+.invest{display:grid;grid-template-columns:1.02fr .98fr;gap:46px;align-items:center}
+.invest-card{
+  background:linear-gradient(160deg,rgba(31,232,216,.14),rgba(13,4,40,.42));
+  border:1.5px solid var(--cyan-line);border-radius:24px;padding:42px;
+}
+.invest-card .per{color:var(--w-65);font-family:'Poppins';font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:12px;margin-bottom:14px;display:block}
+.invest-card .amount{font-family:'Poppins';font-weight:700;font-size:clamp(2.8rem,5.4vw,4.2rem);color:var(--white);line-height:1}
+.invest-card .amount .imp{font-size:1.05rem;color:var(--cyan);font-weight:600;display:block;margin-top:8px;letter-spacing:.02em}
+.invest-card hr{border:none;border-top:1px solid var(--line-soft);margin:26px 0}
+.invest-card .eqline{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.invest-card .b{background:rgba(255,255,255,.06);border:1px solid var(--line-soft);border-radius:12px;padding:13px 18px;text-align:center}
+.invest-card .b .bv{font-family:'Poppins';font-weight:700;font-size:1.2rem;color:var(--cyan)}
+.invest-card .b .bl{font-size:10.5px;color:var(--w-45);font-family:'Poppins';letter-spacing:.08em;text-transform:uppercase;margin-top:3px}
+.invest-card .op{font-family:'Poppins';font-weight:700;color:var(--w-45);font-size:1.2rem}
+.pay{display:flex;flex-direction:column;gap:16px}
+.pay h4{font-family:'Poppins';font-weight:600;font-size:1.2rem;margin-bottom:4px}
+.pay .prow{display:flex;gap:18px;align-items:flex-start;background:var(--card);border:1px solid var(--line-soft);border-radius:16px;padding:22px 24px}
+.pay .prow .pp{flex:none;width:54px;height:54px;border-radius:14px;background:rgba(31,232,216,.12);border:1px solid var(--cyan-line);color:var(--cyan);display:flex;align-items:center;justify-content:center;font-family:'Poppins';font-weight:700;font-size:1.05rem}
+.pay .prow .pt h5{font-family:'Poppins';font-weight:600;font-size:1.02rem;margin-bottom:4px}
+.pay .prow .pt p{font-size:.9rem;color:var(--w-65);line-height:1.5}
+
+/* ============ BENEFICIOS ============ */
+.benes{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.bene{background:var(--card);border:1px solid var(--line-soft);border-radius:18px;padding:26px 22px;transition:all .4s var(--ease)}
+.bene:hover{border-color:var(--cyan-line);background:rgba(255,255,255,.06);transform:translateY(-5px)}
+.bene .bi{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(31,232,216,.12);border:1px solid var(--cyan-line);color:var(--cyan);margin-bottom:16px}
+.bene .bi svg{width:22px;height:22px}
+.bene h4{font-size:1.05rem;font-weight:600;line-height:1.2}
+.bene.wide{grid-column:span 2;background:linear-gradient(150deg,rgba(31,232,216,.12),rgba(13,4,40,.35));border-color:var(--cyan-line);display:flex;flex-direction:column;justify-content:center}
+.bene.wide h4{font-size:1.25rem;margin-bottom:6px}
+.bene.wide p{font-size:.92rem;color:var(--w-80);line-height:1.55}
+
+/* ============ CASOS DE ÉXITO ============ */
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.case .meta{padding:14px 4px 0}
+.case .ctag{display:inline-block;font-family:'Poppins';font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--cyan);background:rgba(31,232,216,.10);border:1px solid var(--cyan-line);padding:3px 10px;border-radius:999px;margin-bottom:9px}
+.case h3{font-size:1.1rem;font-weight:600;margin-bottom:5px;line-height:1.18}
+.case p{font-size:.86rem;color:var(--w-65);line-height:1.45}
+.case .vlink{display:inline-flex;align-items:center;gap:7px;margin-top:11px;font-family:'Poppins';font-weight:600;font-size:.82rem;color:var(--cyan);text-decoration:none;letter-spacing:.02em}
+.case .vlink svg{width:15px;height:15px}
+.case .vlink:hover{color:var(--cyan-bright)}
+.playbtn{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:4;width:54px;height:54px;border-radius:50%;background:rgba(31,232,216,.16);border:1.5px solid var(--cyan);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;color:var(--white)}
+.playbtn svg{width:22px;height:22px;margin-left:3px}
+.caselabel{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:16px;font-family:'Poppins';font-weight:600;font-size:.92rem;background:linear-gradient(0deg,rgba(13,4,40,.85),transparent)}
+
+/* ============ CTA EVOLUCIÓN ============ */
+.evo{position:relative;overflow:hidden;background:linear-gradient(150deg,rgba(31,232,216,.10),rgba(13,4,40,.35));border:1px solid var(--cyan-line);border-radius:24px;padding:clamp(34px,5vw,58px)}
+.evo .badge{display:inline-flex;align-items:center;gap:10px;font-family:'Poppins';font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:11px;color:var(--cyan);margin-bottom:22px;border:1px solid var(--cyan-line);padding:8px 16px;border-radius:100px}
+.evo blockquote{font-family:'Poppins';font-weight:500;font-size:clamp(1.3rem,2.6vw,2.1rem);line-height:1.35;letter-spacing:-.01em;max-width:24ch}
+.evo .sign{margin-top:24px;color:var(--w-65);font-size:.98rem;max-width:640px}
+
+/* ============ CIERRE ============ */
+#cierre{text-align:center;align-items:center}
+#cierre .wrap{display:flex;flex-direction:column;align-items:center}
+.close-title{font-family:'Poppins';font-weight:700;font-size:clamp(1.9rem,4.4vw,3.4rem);line-height:1.12;letter-spacing:-.02em;max-width:22ch}
+.close-orbits{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:760px;height:760px;z-index:0;opacity:.4;pointer-events:none}
+.close-orbits div{position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.1);inset:0}
+.close-orbits div:nth-child(2){inset:120px}.close-orbits div:nth-child(3){inset:250px}
+.close-orbits .core{inset:330px;border:none;background:radial-gradient(circle,rgba(31,232,216,.26),transparent 70%)}
+.close-sign{margin-top:42px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.close-sign .logo-img{height:42px}
+.contact-card{background:var(--card);border:1px solid var(--line-soft);border-radius:20px;padding:22px 40px;display:flex;gap:40px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.contact-card .ci{text-align:left}
+.contact-card .ci .l{font-family:'Poppins';font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);font-weight:600;margin-bottom:4px}
+.contact-card .ci .v{font-family:'Poppins';font-size:1rem;font-weight:500}
+.cta-btn{display:inline-flex;align-items:center;gap:11px;font-family:'Poppins';font-weight:600;font-size:1.05rem;color:var(--ink);background:var(--cyan);border:none;border-radius:100px;padding:17px 36px;text-decoration:none;box-shadow:0 12px 32px rgba(31,232,216,.30);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.cta-btn:hover{transform:translateY(-3px);box-shadow:0 18px 44px rgba(31,232,216,.44)}
+.cta-btn svg{width:19px;height:19px}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:980px){
+  .hero-grid,.split,.invest{grid-template-columns:1fr;gap:30px}
+  .split.rev>.col-img{order:0}
+  .scene{min-height:300px;margin-top:8px}
+  .dots{display:none}
+  section{padding:104px 22px 84px}
+  .sfoot{left:22px;right:22px}
+  .g2,.g3,.g4,.gal,.scope,.benes,.cases{grid-template-columns:1fr}
+  .scope,.benes{grid-template-columns:repeat(2,1fr)}
+  .bene.wide{grid-column:span 2}
+  .timeline .steps{grid-template-columns:1fr 1fr}
+  .timeline .axis{display:none}
+  .tstep{padding-top:0;padding-left:30px}
+  .tstep::before{top:4px}
+  .pipe .arrow{transform:rotate(90deg)}
+  .topbar{padding:14px 22px}
+  .topbar .brand-tag{display:none}
+  .cases{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .scope,.benes,.timeline .steps,.cases{grid-template-columns:1fr}
+  .bene.wide{grid-column:span 1}
+  .stats{gap:20px 32px}
+}
+
+/* ============ PRINT / PDF ============ */
+@media print{
+  body{background:#3d0f95 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .dots,.progress,.scrollcue,.topbar{display:none !important}
+  .r,.scale-in{opacity:1 !important;transform:none !important}
+  section{min-height:auto;page-break-inside:avoid;break-inside:avoid;padding:54px 40px}
+  .card:hover,.bene:hover,.sitem:hover,.node:hover{transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- PROGRESO -->
+<div class="progress" id="prog"></div>
+
+<!-- HEADER -->
+<header class="topbar" id="topbar">
+  <div class="brand-tag"><span class="dot"></span>Propuesta · Laboratorio Rapela</div>
+  <img class="logo-img" src="img/popcorn-blanco.png" alt="Popcorn">
+</header>
+
+<!-- NAV LATERAL -->
+<nav class="dots" id="dots"></nav>
+
+<!-- ============ 1 · HERO ============ -->
+<section id="hero" data-label="Inicio">
+  <div class="hero-orbits"><div></div><div></div><div></div><div class="core"></div></div>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow hero-eyebrow r">Laboratorio Rapela × Popcorn · 2026</div>
+        <h1 class="hero-title r d1">Canal de Comunicación Digital para <span class="cy">Pacientes.</span></h1>
+        <p class="hero-sub r d3">Renovemos el canal de comunicación de las pantallas de Rapela para que informe, acompañe y fortalezca aún más la experiencia de cada paciente.</p>
+        <div class="hero-tags r d4">
+          <span class="tag">Estrategia</span>
+          <span class="tag">Guion &amp; diseño</span>
+          <span class="tag">Animación</span>
+          <span class="tag">Digital signage</span>
+          <span class="tag">Canal escalable</span>
+        </div>
+      </div>
+      <div class="scene r d2">
+        <div class="screen ghost"><div class="panel"><div class="frame f-deep"><div class="fk">Tip de salud</div><div class="ft">Hidratarse también es prevenir.</div></div></div></div>
+        <div class="screen front">
+          <div class="panel">
+            <span class="live">On air</span>
+            <div class="frame f-violet">
+              <div class="fk">Rapela y vos</div>
+              <div class="ft">Un canal que <span class="cy">acompaña</span> cada espera.</div>
+              <div class="fs">Información, prevención y novedades, en pantalla.</div>
+            </div>
+          </div>
+        </div>
+        <div class="stand"></div>
+      </div>
+    </div>
+  </div>
+  <div class="scrollcue"><div class="mouse"></div>Desliz&aacute; para comenzar</div>
+</section>
+
+<!-- ============ 2 · POR QUÉ UN CANAL ============ -->
+<section id="porque" data-label="¿Por qué un canal?">
+  <div class="wrap">
+    <div class="split" style="margin-bottom:48px">
+      <div>
+        <div class="eyebrow r">¿Por qué renovar el canal audiovisual?</div>
+        <h2 class="h-lg r d1" style="max-width:15ch">La sala de espera es el momento de <span class="cy">máxima atención.</span></h2>
+        <p class="lead r d2" style="margin-top:20px">Mientras espera, el paciente está presente, disponible y receptivo. Es un tiempo de máxima atención que el canal de Rapela puede aprovechar como ningún otro medio.</p>
+        <div class="attn r d3" style="margin-top:26px">
+          <div class="seg s1">Momento de atención real</div>
+          <div class="seg s2">Tiempo de espera que hoy no comunica nada</div>
+        </div>
+      </div>
+      <div class="col-img r d2"><div class="photo" style="aspect-ratio:4/3"><img src="img/rapela-flores.jpg" alt="Sala de espera de Laboratorio Rapela"><div class="pcap">Sala de espera · Laboratorio Dr. Rapela</div></div></div>
+    </div>
+
+    <div class="grid g3 r d3">
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <h3>Informar</h3>
+        <p>Servicios, estudios, requisitos y modalidades de atención, claros y a la vista.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+        <h3>Educar</h3>
+        <p>Prevención, hábitos y datos de salud que aportan valor real a cada paciente.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>Reducir la espera percibida</h3>
+        <p>Contenido dinámico que entretiene y hace que el tiempo de espera se sienta más corto.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l18-8-8 18-2-7-8-3z"/></svg></div>
+        <h3>Comunicar servicios</h3>
+        <p>Difundir estudios, especialidades y beneficios en el lugar y el momento justos.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="M7 14l3-3 3 3 5-6"/></svg></div>
+        <h3>Difundir campañas</h3>
+        <p>Activar campañas estacionales y de prevención con total agilidad, sin costos de medios.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.4 7.4H22l-6 4.5 2.3 7.1L12 16.9 5.7 21.5 8 13.9 2 9.4h7.6z"/></svg></div>
+        <h3>Fortalecer la marca Rapela</h3>
+        <p>Cada visita refuerza una imagen moderna, profesional y cercana de la institución.</p>
+      </div>
+    </div>
+
+    <div class="stats r d4">
+      <div class="stat"><div class="v">100%</div><div class="l">Audiencia cautiva frente a la pantalla</div></div>
+      <div class="stat"><div class="v">0</div><div class="l">Competencia en pantalla · medio propio</div></div>
+      <div class="stat"><div class="v">+1</div><div class="l">Punto de contacto en cada visita</div></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>El tiempo de espera, convertido en oportunidad</span><span class="num">01 — Oportunidad</span></div>
+</section>
+
+<!-- ============ 3 · MARCAS QUE CONFÍAN ============ -->
+<section id="marcas" data-label="Marcas que confían">
+  <div class="wrap">
+    <div class="eyebrow r">Por qué Popcorn</div>
+    <h2 class="h-lg r d1" style="max-width:19ch">Ya nos conocés. Y conocés a las marcas que <span class="cy">confían en nosotros.</span></h2>
+    <p class="lead r d2" style="margin-top:20px">Desarrollamos y gestionamos canales de cartelería digital para instituciones de salud de referencia. Esa misma experiencia es la que ya está trabajando para Rapela.</p>
+
+    <div class="logowall r d3">
+      <div class="logobox"><img src="img/logos/logo_swiss.webp" alt="Swiss Medical"></div>
+      <div class="logobox"><img src="img/logos/logo_austral.png" alt="Hospital Universitario Austral"></div>
+      <div class="logobox"><img src="img/logos/logo_fleni.webp" alt="FLENI"></div>
+      <div class="logobox"><img src="img/logos/logo_consulmed.png" alt="Consulmed"></div>
+      <div class="logobox"><img src="img/logos/logo_tesla.png" alt="Diagnóstico Tesla"></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Experiencia real en salud</span><span class="num">02 — Respaldo</span></div>
+</section>
+
+<!-- ============ 4 · LA PROPUESTA ============ -->
+<section id="propuesta" data-label="La propuesta">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <div class="eyebrow r">La propuesta</div>
+        <h2 class="h-lg r d1" style="max-width:18ch">Siete estructuras maestras, listas para <span class="cy">multiplicarse.</span></h2>
+        <p class="lead r d2" style="margin-top:22px">Diseñamos y producimos <b style="color:#fff;font-family:Poppins;font-weight:600">siete estructuras de video</b>: los formatos base del canal. Cada una es una plantilla con la identidad de Rapela, pensada para emitir contenidos cortos y para editar y renovar material en el futuro.</p>
+        <p class="lead r d3" style="margin-top:16px">Rapela no suma contenido suelto: <b style="color:#fff;font-family:Poppins;font-weight:600">renueva y amplía su canal institucional</b>, para que siga creciendo.</p>
+      </div>
+      <div class="col-img r d2">
+        <div class="grid g2" style="gap:16px">
+          <div class="screen"><div class="panel"><div class="frame f-cyan"><div class="fk">Sabías que</div><div class="ft">El 70% de los diagnósticos se apoya en un análisis.</div></div></div></div>
+          <div class="screen" style="margin-top:30px"><div class="panel"><div class="frame f-violet"><div class="fk">Servicios</div><div class="ft">Chequeo anual</div><div class="fchips"><span>Hemograma</span><span>Perfil lipídico</span><span>Tiroides</span></div></div></div></div>
+          <div class="screen" style="margin-top:-14px"><div class="panel"><div class="frame f-deep"><div class="fk">Novedades</div><span class="fbadge">Nuevo</span><div class="ft">Resultados online 24/7</div></div></div></div>
+          <div class="screen" style="margin-top:16px"><div class="panel"><div class="frame f-violet"><div class="fk">Trivia</div><div class="ft" style="font-size:clamp(11px,1.85vw,16px);line-height:1.22">¿Cuántas horas de ayuno necesita un perfil lipídico?</div></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Estructuras maestras · base de todo el canal</span><span class="num">03 — Concepto</span></div>
+</section>
+
+<!-- ============ 5 · ESTRUCTURAS (1/2) ============ -->
+<section id="estructuras" data-label="Estructuras">
+  <div class="wrap">
+    <div class="eyebrow r">Estructuras propuestas</div>
+    <h2 class="h-lg r d1">Siete formatos, un mismo <span class="cy">estándar.</span></h2>
+    <p class="lead r d2" style="margin-top:18px">Cada estructura cumple un rol distinto dentro del canal. Juntas forman una grilla viva que mantiene la atención y nunca se vuelve repetitiva.</p>
+
+    <div class="gal r d3" style="margin-top:42px">
+      <div class="gitem">
+        <div class="screen"><div class="panel"><div class="frame f-cyan"><div class="fk">Sabías que…</div><div class="ft">El 70% de las decisiones clínicas se apoya en un análisis de laboratorio.</div></div></div></div>
+        <div class="meta"><span class="gtag">Conocimiento</span><h3>Sabías que…</h3><p>Curiosidades sobre salud, prevención, laboratorio y diagnóstico que educan y generan cercanía.</p></div>
+      </div>
+      <div class="gitem">
+        <div class="screen"><div class="panel"><div class="frame f-violet"><div class="fk">Trivia</div><div class="ft">¿Cuántas horas de ayuno requiere una glucemia?</div><div class="fchips"><span>A · 4 h</span><span>B · 8 h</span><span>C · 12 h</span></div></div></div></div>
+        <div class="meta"><span class="gtag">Interacción</span><h3>Trivias</h3><p>Preguntas interactivas que entretienen la espera y refuerzan mensajes de salud sin que se sienta publicidad.</p></div>
+      </div>
+      <div class="gitem">
+        <div class="screen"><div class="panel"><div class="frame f-deep"><div class="fk">Novedades</div><span class="fbadge">Nuevo</span><div class="ft">Resultados online, disponibles 24/7.</div></div></div></div>
+        <div class="meta"><span class="gtag">Institucional</span><h3>Novedades</h3><p>Nuevos servicios, campañas, incorporaciones y noticias institucionales, siempre actualizadas.</p></div>
+      </div>
+      <div class="gitem">
+        <div class="screen"><div class="panel"><div class="frame f-violet"><div class="fk">Tip de salud</div><div class="ft">Dormir bien también mejora tus análisis.</div></div></div></div>
+        <div class="meta"><span class="gtag">Prevención</span><h3>Tips de Salud</h3><p>Consejos simples de prevención y bienestar que posicionan a Rapela cerca del cuidado cotidiano.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Galería de estructuras · 1 / 2</span><span class="num">04 — Estructuras</span></div>
+</section>
+
+<!-- ============ 6 · ESTRUCTURAS (2/2) ============ -->
+<section id="estructuras2" data-label="Estructuras · 2">
+  <div class="wrap">
+    <div class="eyebrow r">Estructuras propuestas</div>
+    <h2 class="h-lg r d1">Cada formato, un <span class="cy">objetivo distinto.</span></h2>
+
+    <div class="gal r d2" style="margin-top:42px">
+      <div class="gitem">
+        <div class="screen"><div class="panel"><div class="frame f-violet"><div class="fk">Servicios</div><div class="ft">Chequeo anual completo</div><div class="fchips"><span>Hemograma</span><span>Perfil tiroideo</span><span>Lipidograma</span><span>Hepatograma</span></div></div></div></div>
+        <div class="meta"><span class="gtag">Comercial</span><h3>Servicios</h3><p>Presentación de estudios, especialidades y beneficios que pocos pacientes conocen.</p></div>
+      </div>
+      <div class="gitem">
+        <div class="screen"><div class="panel"><div class="frame f-cyan"><div class="fk">Rapela y vos</div><div class="ft">Nueva tecnología de análisis <span class="cy">automatizado.</span></div><div class="fs">Más precisión, menos tiempos de entrega.</div></div></div></div>
+        <div class="meta"><span class="gtag">Marca</span><h3>Rapela y Vos</h3><p>El formato institucional: innovaciones, equipamiento, certificaciones, historia, calidad e inversiones.</p></div>
+      </div>
+      <div class="gitem">
+        <div class="screen"><div class="panel"><div class="frame f-deep"><div class="fk">Nuestras sedes</div><div class="ft">Cerca tuyo, donde estés.</div><div class="fpins"><i></i><i></i><i></i><i></i></div><div class="fs">Cobertura, sucursales e información de contacto.</div></div></div></div>
+        <div class="meta"><span class="gtag">Cobertura</span><h3>Nuestras Sedes</h3><p>Mapa de cobertura, sucursales e información de contacto en un formato visual y simple.</p></div>
+      </div>
+      <div class="gitem">
+        <div style="background:linear-gradient(150deg,rgba(31,232,216,.12),rgba(13,4,40,.32));border:1px solid var(--cyan-line);border-radius:18px;padding:32px;display:flex;flex-direction:column;justify-content:center;height:100%;min-height:220px">
+          <span class="gtag" style="align-self:flex-start">El conjunto</span>
+          <h3 style="font-family:'Poppins';font-weight:600;font-size:1.4rem;line-height:1.2;margin-bottom:10px">Una grilla viva, no una suma de piezas</h3>
+          <p style="font-size:.96rem;color:var(--w-80);line-height:1.55">Pensadas para convivir y rotar: cada visita encuentra algo nuevo y la marca se mantiene fresca. El canal nunca se vuelve repetitivo.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Una grilla, no una suma de piezas</span><span class="num">05 — Estructuras</span></div>
+</section>
+
+<!-- ============ 7 · CÓMO FUNCIONA ============ -->
+<section id="funciona" data-label="Cómo funciona">
+  <div class="wrap">
+    <div class="eyebrow r">Cómo funciona</div>
+    <h2 class="h-lg r d1">De una idea a un <span class="cy">canal institucional.</span></h2>
+    <p class="lead r d2" style="margin-top:18px">Un proceso ordenado que arranca en la investigación y termina en un medio propio, listo para seguir creciendo.</p>
+
+    <div class="pipe r d3" style="margin-top:48px">
+      <div class="node"><span class="k">01</span><span class="t">Investigación</span><p>Entendemos servicios, pacientes y objetivos.</p></div>
+      <div class="arrow"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="node"><span class="k">02</span><span class="t">Diseño</span><p>Definimos el sistema visual del canal.</p></div>
+      <div class="arrow"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="node"><span class="k">03</span><span class="t">Animación</span><p>Producimos cada estructura maestra.</p></div>
+      <div class="arrow"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="node"><span class="k">04</span><span class="t">Implementación</span><p>El contenido sale a las pantallas.</p></div>
+      <div class="arrow"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="node"><span class="k">05</span><span class="t">Actualizaciones</span><p>El canal se renueva y se multiplica.</p></div>
+      <div class="arrow"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="node" style="background:linear-gradient(150deg,rgba(31,232,216,.14),rgba(13,4,40,.3));border-color:var(--cyan-line)"><span class="k">06</span><span class="t" style="color:var(--cyan)">Canal institucional</span><p>Un medio propio, vivo y escalable.</p></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Un proceso, un activo permanente</span><span class="num">06 — Proceso</span></div>
+</section>
+
+<!-- ============ 8 · CASOS DE ÉXITO ============ -->
+<section id="casos" data-label="Casos de éxito">
+  <div class="wrap">
+    <div class="eyebrow r">Casos de éxito</div>
+    <h2 class="h-lg r d1">Contenido que ya está <span class="cy">al aire.</span></h2>
+    <p class="lead r d2" style="margin-top:18px">Estas son piezas reales que producimos para instituciones de salud de referencia. El mismo estándar que proponemos para renovar y ampliar el canal de Rapela.</p>
+
+    <h3 class="h-md r d2" style="margin-top:44px;margin-bottom:18px">Swiss Medical</h3>
+    <div class="cases r d3">
+      <div class="case">
+        <a href="https://youtu.be/NhgpqMjBu0I" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
+          <div class="screen"><div class="panel"><img src="img/swiss-club.jpg" alt="Club Swiss Medical"><div class="playbtn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div><div class="caselabel">Beneficios para socios</div></div></div>
+          <div class="meta"><span class="ctag">Audiovisual</span><h3>Club Swiss Medical</h3><p>Pieza audiovisual del programa de beneficios para socios, con identidad de marca.</p><span class="vlink">Ver video <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg></span></div>
+        </a>
+      </div>
+      <div class="case">
+        <div class="screen"><div class="panel"><span class="live">On air</span><img src="img/swiss-hablemos.jpg" alt="Swiss Medical · Donación de sangre"></div></div>
+        <div class="meta"><span class="ctag">Bien público</span><h3>Donación de sangre</h3><p>Concientización en salud con un mensaje claro y un llamado a la acción simple.</p></div>
+      </div>
+      <div class="case" style="display:flex;flex-direction:column;justify-content:center;background:linear-gradient(150deg,rgba(31,232,216,.10),rgba(13,4,40,.32));border:1px solid var(--cyan-line);border-radius:18px;padding:28px">
+        <h3 style="font-size:1.3rem;margin-bottom:10px">Un canal completo en marcha</h3>
+        <p style="font-size:.95rem;color:var(--w-80);line-height:1.55">Gestionamos diez estructuras activas en la red de salas de espera de Swiss Medical: prevención, servicios, institucional y experiencia, renovadas mes a mes.</p>
+      </div>
+    </div>
+
+    <h3 class="h-md r d2" style="margin-top:48px;margin-bottom:18px">Hospital Universitario Austral</h3>
+    <div class="cases r d3">
+      <div class="case">
+        <a href="https://drive.google.com/file/d/1B3oB07tPWFSd4e9E_egr4Q25TK5vshuq/view?usp=drive_link" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
+          <div class="screen"><div class="panel"><img src="img/cap-austral-1.png" alt="Hospital Austral · Dolor en el pecho"><div class="playbtn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div><div class="caselabel">Señales de alerta</div></div></div>
+          <div class="meta"><span class="ctag">Prevención</span><h3>Dolor en el pecho</h3><p>Cápsula de prevención con un mensaje directo y fácil de recordar.</p><span class="vlink">Ver pieza <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg></span></div>
+        </a>
+      </div>
+      <div class="case">
+        <a href="https://drive.google.com/file/d/1CcDc782d0z9Tq3P9ddYFIa6kiKY6-nmt/view?usp=drive_link" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
+          <div class="screen"><div class="panel"><img src="img/cap-austral-2.png" alt="Hospital Austral · Día Mundial del Cáncer de Próstata"><div class="playbtn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div><div class="caselabel">Fechas de salud</div></div></div>
+          <div class="meta"><span class="ctag">Concientización</span><h3>Día mundial · próstata</h3><p>Aprovechar el calendario sanitario para comunicar prevención.</p><span class="vlink">Ver pieza <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg></span></div>
+        </a>
+      </div>
+      <div class="case">
+        <a href="https://drive.google.com/file/d/1SqnYbOASYJJDvqYz2zbAwh6_qQiC1z9o/view?usp=drive_link" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
+          <div class="screen"><div class="panel"><img src="img/cap-austral-3.png" alt="Hospital Austral · Cuidar tu piel"><div class="playbtn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div><div class="caselabel">Tips de cuidado</div></div></div>
+          <div class="meta"><span class="ctag">Bienestar</span><h3>Cuidar tu piel</h3><p>Consejos de cuidado en un formato cercano y visual.</p><span class="vlink">Ver pieza <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg></span></div>
+        </a>
+      </div>
+    </div>
+
+    <h3 class="h-md r d2" style="margin-top:48px;margin-bottom:18px">FLENI</h3>
+    <div class="cases r d3">
+      <div class="case">
+        <a href="https://drive.google.com/file/d/1iBbbfnv2exBedIq1lTwJ8ePv5CLK2BH5/view?usp=drive_link" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
+          <div class="screen"><div class="panel"><img src="img/cap-fleni-1.png" alt="FLENI · Nuevo Gamma Knife Esprit"><div class="playbtn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div><div class="caselabel">Innovación tecnológica</div></div></div>
+          <div class="meta"><span class="ctag">Innovación</span><h3>Nuevo Gamma Knife</h3><p>Comunicación de nueva tecnología médica, clara y de alto impacto.</p><span class="vlink">Ver pieza <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg></span></div>
+        </a>
+      </div>
+      <div class="case">
+        <a href="https://drive.google.com/file/d/1pZSs5Y7JwIpF_NE0B5bCDyznZyPtM1Wp/view?usp=drive_link" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
+          <div class="screen"><div class="panel"><img src="img/cap-fleni-2.png" alt="FLENI · Atención neurológica sin turno"><div class="playbtn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div><div class="caselabel">Atención sin turno</div></div></div>
+          <div class="meta"><span class="ctag">Servicios</span><h3>Atención neurológica sin turno</h3><p>Comunicación de un servicio clave, clara y directa para el paciente.</p><span class="vlink">Ver pieza <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg></span></div>
+        </a>
+      </div>
+      <div class="case" style="display:flex;flex-direction:column;justify-content:center;background:var(--card);border:1px solid var(--line-soft);border-radius:18px;padding:28px">
+        <h3 style="font-size:1.2rem;margin-bottom:10px">El mismo estándar, para Rapela</h3>
+        <p style="font-size:.95rem;color:var(--w-65);line-height:1.55">El nivel de producción que desarrollamos para instituciones líderes es exactamente el que proponemos para renovar el canal de Rapela.</p>
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Cartelería digital · casos reales en salud</span><span class="num">07 — Casos</span></div>
+</section>
+
+<!-- ============ 9 · ALCANCE DEL STARTUP ============ -->
+<section id="alcance" data-label="Alcance del Startup">
+  <div class="wrap">
+    <div class="eyebrow r">Alcance del Startup · Proyecto por única vez</div>
+    <h2 class="h-lg r d1" style="max-width:20ch">Desarrollo de estructuras para <span class="cy">cartelería digital.</span></h2>
+    <p class="lead r d2" style="margin-top:18px">Diseño y producción de <b style="color:#fff;font-family:Poppins;font-weight:600">siete estructuras de video</b> para la posterior producción de un contenido por cada estructura (Sabías que, Trivias, etc.). El objetivo: contar con estructuras para editar material en el futuro, con una identidad adaptada a la actual.</p>
+
+    <p class="r d3" style="margin-top:38px;font-family:Poppins;font-weight:600;letter-spacing:.04em;text-transform:uppercase;font-size:.82rem;color:var(--cyan)">Cada video incluye</p>
+    <div class="scope r d3" style="margin-top:18px">
+      <div class="sitem">
+        <div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg></div>
+        <h4>Guion / idea creativa</h4><p>Desarrollo del concepto y el mensaje de cada estructura.</p>
+      </div>
+      <div class="sitem">
+        <div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 2 7l10 5 10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+        <h4>Diseño de placas vectoriales</h4><p>Sistema gráfico del canal, alineado a la identidad de Rapela.</p>
+      </div>
+      <div class="sitem">
+        <div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9l5 3-5 3z" fill="currentColor" stroke="none"/></svg></div>
+        <h4>Animación</h4><p>Cuatro instancias animadas por video, listas para emitir.</p>
+      </div>
+      <div class="sitem">
+        <div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.4 7.4H22l-6 4.5 2.3 7.1L12 16.9 5.7 21.5 8 13.9 2 9.4h7.6z"/></svg></div>
+        <h4>Identidad de marca</h4><p>Una estética adaptada a la actual de Rapela, coherente en todo el canal.</p>
+      </div>
+    </div>
+
+    <div class="spec-row r d4">
+      <span class="spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>1 contenido por estructura</span>
+      <span class="spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Duración máxima 1 min 30 seg</span>
+      <span class="spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4z"/><path d="M16 9a5 5 0 0 1 0 6M19 6a9 9 0 0 1 0 12" opacity=".35"/><path d="M2 2l20 20" stroke="currentColor"/></svg>Sin sonido</span>
+      <span class="spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M2 2l20 20" stroke="currentColor"/></svg>Sin locución</span>
+    </div>
+  </div>
+  <div class="sfoot"><span>Desarrollo inicial del canal</span><span class="num">08 — Alcance</span></div>
+</section>
+
+<!-- ============ 10 · INVERSIÓN ============ -->
+<section id="inversion" data-label="Inversión">
+  <div class="wrap">
+    <div class="eyebrow r">Inversión</div>
+    <h2 class="h-lg r d1">Una inversión que <span class="cy">queda.</span></h2>
+    <p class="lead r d2" style="margin-top:18px">No es un gasto en contenido: es la construcción de un activo de comunicación propio, escalable y permanente.</p>
+
+    <div class="invest r d3" style="margin-top:46px">
+      <div class="invest-card scale-in">
+        <span class="per">Startup del canal · desarrollo inicial</span>
+        <div class="amount">$1.760.000<span class="imp">+ IVA</span></div>
+        <hr>
+        <div class="eqline">
+          <div class="b"><div class="bv">7</div><div class="bl">estructuras</div></div>
+          <span class="op">·</span>
+          <div class="b"><div class="bv">1</div><div class="bl">contenido c/u</div></div>
+          <span class="op">·</span>
+          <div class="b"><div class="bv">4</div><div class="bl">instancias / video</div></div>
+        </div>
+      </div>
+      <div class="pay">
+        <h4>Forma de pago</h4>
+        <div class="prow">
+          <div class="pp">50%</div>
+          <div class="pt"><h5>Al iniciar el proyecto</h5><p>Activa el kickoff, la investigación y el arranque de la producción.</p></div>
+        </div>
+        <div class="prow">
+          <div class="pp">50%</div>
+          <div class="pt"><h5>Al finalizar el desarrollo</h5><p>O al cumplirse 30 días desde el inicio del proyecto, lo que ocurra primero.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Inversión en un activo, no en piezas sueltas</span><span class="num">09 — Inversión</span></div>
+</section>
+
+<!-- ============ 11 · METODOLOGÍA ============ -->
+<section id="metodologia" data-label="Metodología">
+  <div class="wrap">
+    <div class="eyebrow r">Metodología</div>
+    <h2 class="h-lg r d1">Del kickoff a la <span class="cy">entrega final.</span></h2>
+    <p class="lead r d2" style="margin-top:18px">Un recorrido claro, con instancias de revisión, para que Rapela acompañe y valide cada etapa.</p>
+
+    <div class="timeline r d3">
+      <div class="axis"></div>
+      <div class="steps">
+        <div class="tstep"><div class="when">Etapa 1</div><h4>Kickoff</h4><p>Alineamos objetivos, accesos y materiales de marca.</p></div>
+        <div class="tstep"><div class="when">Etapa 2</div><h4>Investigación</h4><p>Relevamos servicios, sedes, pacientes y contenidos.</p></div>
+        <div class="tstep"><div class="when">Etapa 3</div><h4>Diseño</h4><p>Definimos el sistema visual de las estructuras.</p></div>
+        <div class="tstep"><div class="when">Etapa 4</div><h4>Animación</h4><p>Producimos las piezas de cada estructura maestra.</p></div>
+        <div class="tstep"><div class="when">Etapa 5</div><h4>Revisión</h4><p>Ajustes y validación junto al equipo de Rapela.</p></div>
+        <div class="tstep"><div class="when">Etapa 6</div><h4>Entrega final</h4><p>Canal listo para emitir y para seguir creciendo.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Proceso ordenado y validado</span><span class="num">10 — Metodología</span></div>
+</section>
+
+<!-- ============ 12 · BENEFICIOS ============ -->
+<section id="beneficios" data-label="Beneficios">
+  <div class="wrap">
+    <div class="eyebrow r">Beneficios para Rapela</div>
+    <h2 class="h-lg r d1">Lo que el canal le <span class="cy">devuelve a Rapela.</span></h2>
+
+    <div class="benes r d2" style="margin-top:42px">
+      <div class="bene">
+        <div class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg></div>
+        <h4>Mejor experiencia del paciente</h4>
+      </div>
+      <div class="bene">
+        <div class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.4 7.4H22l-6 4.5 2.3 7.1L12 16.9 5.7 21.5 8 13.9 2 9.4h7.6z"/></svg></div>
+        <h4>Mayor recordación de marca</h4>
+      </div>
+      <div class="bene wide">
+        <h4>Comunicación institucional moderna</h4>
+        <p>Una imagen profesional y actual que proyecta innovación en cada visita y en cada sede.</p>
+      </div>
+      <div class="bene">
+        <div class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l18-8-8 18-2-7-8-3z"/></svg></div>
+        <h4>Mayor difusión de servicios</h4>
+      </div>
+      <div class="bene">
+        <div class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h4>Aprovechamiento del tiempo de espera</h4>
+      </div>
+      <div class="bene">
+        <div class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <h4>Canal propio de comunicación</h4>
+      </div>
+      <div class="bene wide">
+        <h4>Plataforma escalable para futuras campañas</h4>
+        <p>Cada estructura creada hoy es la base sobre la que se montarán todas las comunicaciones que vengan.</p>
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Valor concreto, dentro y fuera de la pantalla</span><span class="num">11 — Beneficios</span></div>
+</section>
+
+<!-- ============ 13 · CIERRE ============ -->
+<section id="cierre" data-label="Cierre">
+  <div class="close-orbits"><div></div><div></div><div></div><div class="core"></div></div>
+  <div class="wrap">
+    <div class="eyebrow r" style="justify-content:center">Mensaje final</div>
+    <h2 class="close-title r d1">No se trata solo de desarrollar contenidos para pantallas. Se trata de renovar y potenciar el <span class="cy">canal de comunicación</span> entre Rapela y cada uno de sus pacientes.</h2>
+    <p class="lead r d2" style="margin:26px auto 0;text-align:center;max-width:720px">Transformar cada minuto de espera en una oportunidad para informar, acompañar y fortalecer la confianza en la marca.</p>
+    <div class="r d3" style="margin-top:38px">
+      <a class="cta-btn" href="mailto:demianlinet@somospopcorn.com?subject=Quiero%20avanzar%20con%20la%20propuesta%20%C2%B7%20Canal%20Digital%20Rapela&body=Hola%20Demian%2C%0D%0A%0D%0AQueremos%20avanzar%20con%20la%20propuesta%20del%20Canal%20de%20Comunicaci%C3%B3n%20Digital%20para%20Pacientes%20de%20Rapela%3A%20renovar%20y%20ampliar%20el%20canal%20con%20las%20siete%20estructuras%20de%20video.%0D%0A%0D%0A%C2%BFCoordinamos%20una%20reuni%C3%B3n%20para%20definir%20los%20pr%C3%B3ximos%20pasos%20y%20el%20arranque%20del%20proyecto%3F%0D%0A%0D%0AGracias.">Quiero avanzar con la propuesta <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="close-sign r d4">
+      <img class="logo-img" src="img/popcorn-blanco.png" alt="Popcorn">
+      <div class="contact-card">
+        <div class="ci"><div class="l">Web</div><div class="v">somospopcorn.com</div></div>
+        <div class="ci"><div class="l">Contacto</div><div class="v">demianlinet@somospopcorn.com</div></div>
+        <div class="ci"><div class="l">Propuesta</div><div class="v">Laboratorio Rapela · 2026</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Popcorn · Marketing &amp; Comunicación</span><span class="num">Canal de Comunicación Digital · Rapela</span></div>
+</section>
+
+<script>
+/* ===== Progreso + topbar ===== */
+const prog=document.getElementById('prog'),topbar=document.getElementById('topbar');
+function onScroll(){
+  const h=document.documentElement.scrollHeight-innerHeight;
+  prog.style.width=(scrollY/h*100)+'%';
+  topbar.classList.toggle('scrolled',scrollY>40);
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* ===== Nav lateral (dots) ===== */
+const sections=[...document.querySelectorAll('section')];
+const dots=document.getElementById('dots');
+sections.forEach(s=>{
+  const a=document.createElement('a');
+  a.href='#'+s.id;
+  a.innerHTML='<span>'+(s.dataset.label||s.id)+'</span>';
+  dots.appendChild(a);
+});
+const dotEls=[...dots.children];
+
+/* ===== Scroll reveal ===== */
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+},{threshold:.14,rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.r,.scale-in').forEach(el=>io.observe(el));
+
+/* ===== Sección activa para dots ===== */
+const active=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const i=sections.indexOf(e.target);
+      dotEls.forEach((d,k)=>d.classList.toggle('active',k===i));
+    }
+  });
+},{threshold:.5});
+sections.forEach(s=>active.observe(s));
+</script>
+</body>
+</html>
